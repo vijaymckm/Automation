@@ -1,0 +1,7 @@
+{
+  "task_id": "task-jas-automation-dashboard",
+  "task_description": "Create a premium modern dark SaaS dashboard for JAS Automation OS - a WhatsApp automation platform. Built with Next.js 14 App Router, Tailwind CSS, Lucide React icons. Features glassmorphism cards, green accent color, responsive design, and 7 pages: Dashboard, Leads, Lead Detail, Employees, Workflows, Documents, Settings.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

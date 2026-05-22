@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Build the Dashboard Overview page (home/index) and the Leads Management page with full table, search, filters, and assignment dropdowns.",
+  "status": "pending",
+  "steps": [
+    "Create src/app/page.tsx (Dashboard Overview) with: stats row (Total Leads, Active Workflows, Assigned Employees, Messages Sent - using StatsCard component), Automation Analytics section with visual progress bars or chart placeholders showing weekly/monthly trends, Recent Activity feed with timestamped entries and icons, Workflow Status Cards grid showing active automations (Meta Ads->WhatsApp, Drive Sync, Sheets Sync) with status indicators and progress percentages. All using glassmorphism cards, proper spacing (gap-6), and green accent highlights.",
+    "Create src/app/leads/page.tsx (Leads Management) with: page header with title and 'Add Lead' button, SearchInput component for filtering, filter row with dropdown selects (Status: All/New/In Progress/Completed/Follow Up, Service Type: All/Tax Filing/GST/Compliance/Accounting, Employee: All/individual names), leads table with columns (Name, Phone, Service, Status as Badge, Assigned Employee dropdown, Drive Link as icon button, Created date), each row clickable linking to /leads/[id], pagination or show-all at bottom. Table should have glass background, hover row highlight, and responsive horizontal scroll on mobile.",
+    "Create src/app/leads/[id]/page.tsx (Lead Detail) with: back navigation link, client info card (name, phone, email, service, sub-service, status badge, assigned employee), uploaded documents section with file cards showing name/type/upload date and preview icons, WhatsApp conversation timeline with message bubbles (sent/received styling, timestamps), internal notes section with note cards and 'Add Note' button placeholder, status update history timeline with dates and status changes. Use two-column layout on desktop (info left, conversation right), single column on mobile."
+  ],
+  "acceptance_criteria": [
+    "Dashboard page renders 4 stats cards with data from mock-data.ts",
+    "Dashboard shows recent activity feed and workflow status cards",
+    "Leads page renders a searchable table with all mock leads",
+    "Leads page has working filter dropdowns that visually render (client-side filtering with useState)",
+    "Lead detail page shows client info, documents, conversation timeline, and notes",
+    "All pages use glassmorphism card styling and green accent color",
+    "npm run build completes without errors"
+  ],
+  "verification": [
+    "cd /projects/sandbox/Automation && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

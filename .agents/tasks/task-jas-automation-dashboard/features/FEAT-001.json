@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Initialize Next.js 14 project with Tailwind CSS, configure dark theme with glassmorphism design system, create the responsive sidebar navigation, and build the root layout with all shared components.",
+  "status": "in_progress",
+  "steps": [
+    "Initialize Next.js 14 project in /projects/sandbox/Automation using: npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-npm (use --yes or appropriate flags to skip prompts)",
+    "Install lucide-react package: npm install lucide-react",
+    "Configure tailwind.config.ts with custom dark theme colors: primary green (#22c55e), dark backgrounds (#0a0a0a, #111111, #1a1a1a), glassmorphism utilities, border-radius 24px default for cards",
+    "Create src/app/globals.css with base dark theme styles, glassmorphism card classes (.glass-card with backdrop-blur, bg-white/5, border border-white/10, rounded-3xl), smooth transitions, scrollbar styling",
+    "Create src/components/Sidebar.tsx - premium responsive sidebar with: logo area (JAS Automation OS branding), navigation links with Lucide icons (LayoutDashboard, Users, UserCircle, GitBranch, FileText, Settings), active state with green accent, mobile hamburger toggle, glassmorphism background, smooth expand/collapse animation, bottom section with user avatar",
+    "Create src/app/layout.tsx - root layout with dark background, Inter/Geist font, sidebar integration, main content area with proper padding and responsive behavior",
+    "Create src/lib/mock-data.ts with comprehensive mock data: leads array (10+ items with id, name, phone, email, service, subService, status, assignedEmployee, driveLink, createdAt, documents, notes, conversations), employees array (5+ items with id, name, role, assignedLeads, performance, whatsappStatus), workflows array, recent activities, analytics data, documents array",
+    "Create src/components/ui/StatsCard.tsx - reusable glassmorphism stats card with icon, title, value, trend indicator, hover scale effect",
+    "Create src/components/ui/Badge.tsx - status badge component with variants (success/warning/error/info) using green accent palette",
+    "Create src/components/ui/SearchInput.tsx - styled search input with glass background and search icon"
+  ],
+  "acceptance_criteria": [
+    "Running npm run build completes without errors",
+    "The sidebar renders with all 6 navigation items and Lucide icons",
+    "Glassmorphism card styles are defined and usable via .glass-card or component",
+    "Mock data file exports leads, employees, workflows, activities, documents",
+    "The layout uses dark background (#0a0a0a) with proper font loading",
+    "Sidebar is responsive - collapses to hamburger on mobile breakpoints"
+  ],
+  "verification": [
+    "cd /projects/sandbox/Automation && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

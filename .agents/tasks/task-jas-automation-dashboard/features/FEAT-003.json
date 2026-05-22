@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Build the Employee Management page, Workflow Monitoring page, Document Center page, and Settings page to complete all dashboard views.",
+  "status": "pending",
+  "steps": [
+    "Create src/app/employees/page.tsx (Employee Management) with: page header with title, employee cards grid (glassmorphism cards showing: avatar/initials circle, name, role, assigned leads count with badge, performance metrics as progress bar or percentage, WhatsApp notification status indicator green/red dot), employee detail expandable section or modal showing: full lead list assigned to them, performance breakdown (leads handled, response time, completion rate), contact info. Use responsive grid (1 col mobile, 2 cols tablet, 3 cols desktop).",
+    "Create src/app/workflows/page.tsx (Workflow Monitoring) with: workflow pipeline visualization showing Meta Ads -> WhatsApp -> Lead Capture -> Document Collection -> Google Drive -> Google Sheets flow as connected cards/steps with status indicators (active/paused/error), automation progress section with individual workflow cards showing: name, status badge, last run timestamp, success/failure count, progress bar, Google Drive status card showing connection status and recent syncs, Google Sheets sync card showing last sync time and row count, Notification logs section as a reverse-chronological list showing: timestamp, type (WhatsApp/Email/System), recipient, status (delivered/failed/pending).",
+    "Create src/app/documents/page.tsx (Document Center) with: page header with upload button placeholder, search and filter bar (file type, status, date range), document grid showing file preview cards (glassmorphism cards with: file type icon from Lucide - FileText/Image/File, filename, upload date, status badge, file size, associated lead name), folder navigation breadcrumb, upload history table at bottom showing recent uploads with timestamp/uploader/status columns. Cards should have hover effects (scale, border glow).",
+    "Create src/app/settings/page.tsx (Settings) with: settings navigation tabs or sections (General, Services, Employees, WhatsApp, Notifications), Service menu editor section with: list of services with edit/delete icons, add service button, each service expandable to show sub-services with add/edit/delete, Employee management section with: quick list of employees with status toggles, WhatsApp settings section with: API connection status indicator, webhook URL display, message template list, Notification settings section with: toggle switches for different notification types (new lead, document uploaded, workflow complete, employee assignment). All sections in glassmorphism cards with proper form styling for inputs/toggles."
+  ],
+  "acceptance_criteria": [
+    "Employee page renders employee cards with performance metrics and WhatsApp status",
+    "Workflow page shows the automation pipeline visualization with connected steps",
+    "Workflow page displays notification logs",
+    "Document center shows file cards with type icons, search, and upload history",
+    "Settings page has tabbed/sectioned layout with service editor, WhatsApp config, and notification toggles",
+    "All pages maintain consistent glassmorphism styling and green accent",
+    "All pages are responsive across mobile/tablet/desktop breakpoints",
+    "npm run build completes without errors"
+  ],
+  "verification": [
+    "cd /projects/sandbox/Automation && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

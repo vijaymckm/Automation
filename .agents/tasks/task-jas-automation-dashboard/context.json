@@ -1,0 +1,29 @@
+{
+  "project_type": "Next.js 14 App Router SaaS Dashboard",
+  "language": "TypeScript",
+  "build_system": "npm with Next.js CLI",
+  "test_framework": "N/A (frontend-only dashboard with mock data)",
+  "build_command": "cd /projects/sandbox/Automation && npm run build",
+  "test_command": "cd /projects/sandbox/Automation && npm run build",
+  "verification_instructions": "Run npm run build to verify the project compiles without errors",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-npm",
+  "environment_constraints": "OPEN_INTERNET - full access to npm registries. Node.js v22 available.",
+  "contribution_requirements": "Greenfield project - no existing contribution guidelines",
+  "key_patterns": "Next.js 14 App Router, Tailwind CSS, Lucide React icons, glassmorphism UI, dark theme, green accent (#22c55e), responsive design with mobile sidebar",
+  "relevant_files": [
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/leads/page.tsx",
+    "src/app/leads/[id]/page.tsx",
+    "src/app/employees/page.tsx",
+    "src/app/workflows/page.tsx",
+    "src/app/documents/page.tsx",
+    "src/app/settings/page.tsx",
+    "src/components/Sidebar.tsx",
+    "src/components/ui/",
+    "src/lib/mock-data.ts",
+    "tailwind.config.ts"
+  ],
+  "directory_structure": "src/app/ for pages (App Router), src/components/ for shared components, src/lib/ for utilities and mock data"
+}
