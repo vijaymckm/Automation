@@ -15,39 +15,12 @@ import {
 } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import { leads, employees, documents } from "@/lib/mock-data";
-
-function getStatusVariant(status: string): "success" | "warning" | "error" | "info" {
-  switch (status) {
-    case "converted":
-      return "success";
-    case "qualified":
-      return "info";
-    case "contacted":
-      return "warning";
-    case "lost":
-      return "error";
-    default:
-      return "info";
-  }
-}
-
-function getEmployeeName(employeeId: string): string {
-  const employee = employees.find((e) => e.id === employeeId);
-  return employee ? employee.name : "Unassigned";
-}
+import { getStatusVariant, getEmployeeName, formatDate } from "@/lib/helpers";
 
 function formatTime(timestamp: string): string {
   return new Date(timestamp).toLocaleTimeString("en-IN", {
     hour: "2-digit",
     minute: "2-digit",
-  });
-}
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
   });
 }
 

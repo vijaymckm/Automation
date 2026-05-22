@@ -58,6 +58,7 @@ export interface Document {
   uploadedBy: string;
   uploadedAt: string;
   leadId?: string;
+  status: "verified" | "processing" | "uploaded";
 }
 
 export const leads: Lead[] = [
@@ -474,6 +475,7 @@ export const documents: Document[] = [
     uploadedBy: "Rahul Sharma",
     uploadedAt: "2024-01-15T10:35:00Z",
     leadId: "lead-001",
+    status: "verified",
   },
   {
     id: "doc-002",
@@ -483,6 +485,7 @@ export const documents: Document[] = [
     uploadedBy: "Rahul Sharma",
     uploadedAt: "2024-01-15T10:36:00Z",
     leadId: "lead-001",
+    status: "verified",
   },
   {
     id: "doc-003",
@@ -492,6 +495,7 @@ export const documents: Document[] = [
     uploadedBy: "Priya Patel",
     uploadedAt: "2024-01-14T14:30:00Z",
     leadId: "lead-002",
+    status: "verified",
   },
   {
     id: "doc-004",
@@ -501,6 +505,7 @@ export const documents: Document[] = [
     uploadedBy: "Sneha Reddy",
     uploadedAt: "2024-01-14T17:00:00Z",
     leadId: "lead-004",
+    status: "processing",
   },
   {
     id: "doc-005",
@@ -510,6 +515,7 @@ export const documents: Document[] = [
     uploadedBy: "Deepak Verma",
     uploadedAt: "2024-01-14T13:00:00Z",
     leadId: "lead-007",
+    status: "processing",
   },
   {
     id: "doc-006",
@@ -519,6 +525,7 @@ export const documents: Document[] = [
     uploadedBy: "Anjali Mehta",
     uploadedAt: "2024-01-15T08:05:00Z",
     leadId: "lead-006",
+    status: "uploaded",
   },
   {
     id: "doc-007",
@@ -528,6 +535,7 @@ export const documents: Document[] = [
     uploadedBy: "Amit Kumar",
     uploadedAt: "2024-01-13T09:20:00Z",
     leadId: "lead-003",
+    status: "uploaded",
   },
   {
     id: "doc-008",
@@ -537,6 +545,7 @@ export const documents: Document[] = [
     uploadedBy: "Kavitha Nair",
     uploadedAt: "2024-01-13T16:00:00Z",
     leadId: "lead-008",
+    status: "uploaded",
   },
 ];
 

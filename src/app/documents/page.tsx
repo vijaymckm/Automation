@@ -5,6 +5,7 @@ import { Upload, FileText, Image, Sheet } from "lucide-react";
 import SearchInput from "@/components/ui/SearchInput";
 import Badge from "@/components/ui/Badge";
 import { documents, leads } from "@/lib/mock-data";
+import { formatDate } from "@/lib/helpers";
 
 const typeOptions = ["All", "PDF", "Image", "Spreadsheet"];
 const statusOptions = ["All", "Uploaded", "Processing", "Verified"];
@@ -20,18 +21,11 @@ function getFileIcon(type: string) {
   return <FileText className="h-8 w-8 text-blue-400" />;
 }
 
-function getDocumentStatus(docId: string): string {
-  const index = parseInt(docId.replace("doc-", ""));
-  if (index <= 3) return "Verified";
-  if (index <= 5) return "Processing";
-  return "Uploaded";
-}
-
-function getStatusVariant(status: string): "success" | "warning" | "info" {
+function getDocumentStatusVariant(status: string): "success" | "warning" | "info" {
   switch (status) {
-    case "Verified":
+    case "verified":
       return "success";
-    case "Processing":
+    case "processing":
       return "warning";
     default:
       return "info";
@@ -42,14 +36,6 @@ function getLeadName(leadId?: string): string {
   if (!leadId) return "Unassigned";
   const lead = leads.find((l) => l.id === leadId);
   return lead ? lead.name : "Unknown";
-}
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
 }
 
 function truncateFilename(name: string, maxLength: number = 28): string {
@@ -85,9 +71,8 @@ export default function DocumentsPage() {
 
     const matchesType = matchesTypeFilter(doc.type, typeFilter);
 
-    const docStatus = getDocumentStatus(doc.id);
     const matchesStatus =
-      statusFilter === "All" || docStatus === statusFilter;
+      statusFilter === "All" || doc.status === statusFilter.toLowerCase();
 
     return matchesSearch && matchesType && matchesStatus;
   });
@@ -145,7 +130,7 @@ export default function DocumentsPage() {
       {/* Document Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredDocuments.map((doc) => {
-          const status = getDocumentStatus(doc.id);
+          const statusLabel = doc.status.charAt(0).toUpperCase() + doc.status.slice(1);
           return (
             <div
               key={doc.id}
@@ -177,7 +162,7 @@ export default function DocumentsPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Status</span>
-                  <Badge variant={getStatusVariant(status)}>{status}</Badge>
+                  <Badge variant={getDocumentStatusVariant(doc.status)}>{statusLabel}</Badge>
                 </div>
                 <div className="flex justify-between">
                   <span>Lead</span>
@@ -225,7 +210,7 @@ export default function DocumentsPage() {
             </thead>
             <tbody className="divide-y divide-white/5">
               {documents.map((doc) => {
-                const status = getDocumentStatus(doc.id);
+                const statusLabel = doc.status.charAt(0).toUpperCase() + doc.status.slice(1);
                 return (
                   <tr
                     key={doc.id}
@@ -244,7 +229,7 @@ export default function DocumentsPage() {
                       {doc.size}
                     </td>
                     <td className="px-6 py-3">
-                      <Badge variant={getStatusVariant(status)}>{status}</Badge>
+                      <Badge variant={getDocumentStatusVariant(doc.status)}>{statusLabel}</Badge>
                     </td>
                   </tr>
                 );

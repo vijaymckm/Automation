@@ -221,7 +221,7 @@ export default function WorkflowsPage() {
               0,
               Math.floor(workflow.runsToday * 0.1)
             );
-            const progressPercent = workflow.status === "active" ? 75 + Math.random() * 20 : workflow.status === "paused" ? 50 : 0;
+            const progressPercent = workflow.status === "active" ? 75 + (workflow.runsToday % 5) * 4 : workflow.status === "paused" ? 50 : 0;
 
             return (
               <div

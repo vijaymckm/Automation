@@ -6,37 +6,10 @@ import { Plus, ExternalLink } from "lucide-react";
 import SearchInput from "@/components/ui/SearchInput";
 import Badge from "@/components/ui/Badge";
 import { leads, employees } from "@/lib/mock-data";
+import { getStatusVariant, getEmployeeName, formatDate } from "@/lib/helpers";
 
 const statusOptions = ["All", "New", "Contacted", "Qualified", "Converted", "Lost"];
 const serviceOptions = ["All", "Tax Filing", "Business Setup", "Compliance"];
-
-function getStatusVariant(status: string): "success" | "warning" | "error" | "info" {
-  switch (status) {
-    case "converted":
-      return "success";
-    case "qualified":
-      return "info";
-    case "contacted":
-      return "warning";
-    case "lost":
-      return "error";
-    default:
-      return "info";
-  }
-}
-
-function getEmployeeName(employeeId: string): string {
-  const employee = employees.find((e) => e.id === employeeId);
-  return employee ? employee.name : "Unassigned";
-}
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 export default function LeadsPage() {
   const [search, setSearch] = useState("");
