@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Build the Dashboard Overview page (home/index) and the Leads Management page with full table, search, filters, and assignment dropdowns.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create src/app/page.tsx (Dashboard Overview) with: stats row (Total Leads, Active Workflows, Assigned Employees, Messages Sent - using StatsCard component), Automation Analytics section with visual progress bars or chart placeholders showing weekly/monthly trends, Recent Activity feed with timestamped entries and icons, Workflow Status Cards grid showing active automations (Meta Ads->WhatsApp, Drive Sync, Sheets Sync) with status indicators and progress percentages. All using glassmorphism cards, proper spacing (gap-6), and green accent highlights.",
     "Create src/app/leads/page.tsx (Leads Management) with: page header with title and 'Add Lead' button, SearchInput component for filtering, filter row with dropdown selects (Status: All/New/In Progress/Completed/Follow Up, Service Type: All/Tax Filing/GST/Compliance/Accounting, Employee: All/individual names), leads table with columns (Name, Phone, Service, Status as Badge, Assigned Employee dropdown, Drive Link as icon button, Created date), each row clickable linking to /leads/[id], pagination or show-all at bottom. Table should have glass background, hover row highlight, and responsive horizontal scroll on mobile.",
